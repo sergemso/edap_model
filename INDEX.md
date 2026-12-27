@@ -512,6 +512,6 @@ K_max(T) = { κ T/(T+T_h)                    if T < T_auto
 
 ## Contact
 
-Sergey A. Strebulaev
+Sergei A. Strebulaev
 ORCID: 0009-0006-2710-8910
 Email: strebulaev@gmail.com
