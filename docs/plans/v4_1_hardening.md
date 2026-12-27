@@ -2,7 +2,7 @@
 
 ## Why this plan exists (read this first, cold session)
 
-EDAP v4.0 (released May 2026, Zenodo DOI 10.5281/zenodo.20298963) is a 3-variable ODE model (T = technology, K = elite extraction, C = cooperation) explaining civilizational stagnation ("feudal trap") and, qualitatively, the Fermi Paradox. A full audit on 2026-10-18 found integrity defects and statistical weaknesses that must be fixed before submitting v4.1 to the *International Journal of Astrobiology* (decided in ADR-022):
+EDAP v4.0 (released May 2026, no registered DOI: 10.5281/zenodo.20298963, cited earlier, does not resolve) is a 3-variable ODE model (T = technology, K = elite extraction, C = cooperation) explaining civilizational stagnation ("feudal trap") and, qualitatively, the Fermi Paradox. A full audit on 2026-10-18 found integrity defects and statistical weaknesses that must be fixed before submitting v4.1 to the *International Journal of Astrobiology* (decided in ADR-022):
 
 1. **The paper does not describe the model that is simulated.** `paper/sections/model.tex` presents a deterministic 3-variable ODE, but `edap_model/dynamics.py` additionally simulates a hidden 4th state (`recovery_potential`), a stochastic reset mechanism (`p_reset` = product of two sigmoids gated by an RNG), jump overrides of dT/dK/dC, and a per-civilization `historical_T_peak` recovery scaling. None of this is in the paper (ADR-023 resolves: ablate, then document).
 2. **GPU and CPU dynamics paths diverge** (CPU: `in_reset_zone` latching, `recovery_potential += d_rp*0.1`; GPU: no latching, `d_rp*0.05`, `recovery_potential *= 0.7` after reset), violating the parity guardrail in `GUARDRAILS.md` (ADR-024).
@@ -194,7 +194,7 @@ Done-when: Every claim in THESES.md matches the paper and output JSONs; no v4.0-
 ### 5.10 IJA format and statements pass — [ ]
 Class: review · Needs: 5.7, 5.8 · Check: `grep -c "Data availability\|Competing interests" paper/sections/*.tex paper/article.tex`
 Context: IJA (Cambridge) requires data-availability, code-availability, competing-interests, author-contributions statements and specific figure formats; v4.0 has none of these.
-Do: Check current IJA author guidelines (Cambridge site); add the required statements (data: proxy JSONs + Zenodo DOI; code: GitHub repo + Zenodo software DOI 10.5281/zenodo.20298963); verify figures meet resolution/format rules; add keywords; verify reference style matches the journal's.
+Do: Check current IJA author guidelines (Cambridge site); add the required statements (data: proxy JSONs + Zenodo DOI; code: GitHub repo + the Zenodo software DOI once a deposit is published and the DOI resolves); verify figures meet resolution/format rules; add keywords; verify reference style matches the journal's.
 Done-when: Statements present; a checklist against the IJA guidelines recorded in `output/ija_checklist.md`.
 
 ### 6.1 Extend guardrail_check.py with parameter-disclosure check — [ ]
